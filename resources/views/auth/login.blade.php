@@ -4,17 +4,22 @@
 
 @section('content')
     <h1>Вход</h1>
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route('login') }}" class="form">
         @csrf
-        <label>Email</label><br>
-        <input type="email" name="email" value="{{ old('email') }}"><br><br>
 
-        <label>Пароль</label><br>
-        <input type="password" name="password"><br><br>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password">
+        </div>
 
         <label>
-            <input type="checkbox" name="remember"> Запомнить меня
-        </label><br><br>
+            <input type="checkbox" name="remember" style="width:auto; margin-right:8px;"> Запомнить меня
+        </label>
 
         <button type="submit">Войти</button>
     </form>

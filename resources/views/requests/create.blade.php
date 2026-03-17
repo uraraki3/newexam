@@ -4,16 +4,23 @@
 
 @section('content')
     <h1>Создать заявку</h1>
-    <form method="POST" action="{{ route('requests.store') }}">
+    <form method="POST" action="{{ route('requests.store') }}" class="form">
         @csrf
-        <label>Тип услуги</label><br>
-        <input type="text" name="service_type" value="{{ old('service_type') }}"><br><br>
 
-        <label>Описание</label><br>
-        <textarea name="description" rows="4">{{ old('description') }}</textarea><br><br>
+        <div class="form-group">
+            <label for="service_type">Тип услуги</label>
+            <input id="service_type" type="text" name="service_type" value="{{ old('service_type') }}">
+        </div>
 
-        <label>Бюджет (₽)</label><br>
-        <input type="number" step="0.01" name="budget" value="{{ old('budget') }}"><br><br>
+        <div class="form-group">
+            <label for="description">Описание</label>
+            <textarea id="description" name="description" rows="4">{{ old('description') }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="budget">Бюджет (₽)</label>
+            <input id="budget" type="number" step="0.01" name="budget" value="{{ old('budget') }}">
+        </div>
 
         <button type="submit">Отправить заявку</button>
     </form>

@@ -4,19 +4,28 @@
 
 @section('content')
     <h1>Регистрация</h1>
-    <form method="POST" action="{{ route('register') }}">
+    <form method="POST" action="{{ route('register') }}" class="form">
         @csrf
-        <label>Имя</label><br>
-        <input type="text" name="name" value="{{ old('name') }}"><br><br>
 
-        <label>Email</label><br>
-        <input type="email" name="email" value="{{ old('email') }}"><br><br>
+        <div class="form-group">
+            <label for="name">Имя</label>
+            <input id="name" type="text" name="name" value="{{ old('name') }}">
+        </div>
 
-        <label>Пароль</label><br>
-        <input type="password" name="password"><br><br>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}">
+        </div>
 
-        <label>Подтверждение пароля</label><br>
-        <input type="password" name="password_confirmation"><br><br>
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input id="password" type="password" name="password">
+        </div>
+
+        <div class="form-group">
+            <label for="password_confirmation">Подтверждение пароля</label>
+            <input id="password_confirmation" type="password" name="password_confirmation">
+        </div>
 
         <button type="submit">Создать аккаунт</button>
     </form>
